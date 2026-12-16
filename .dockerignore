@@ -1,0 +1,22 @@
+# Visual Studio & IDE cache folders
+.vs/
+.vscode/
+.idea/
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Environment & secrets (loaded at runtime via docker-compose env_file)
+.env
+.env.*
+
+# Git & OS junk files
+.git/
+.gitignore
+.DS_Store
+Thumbs.db

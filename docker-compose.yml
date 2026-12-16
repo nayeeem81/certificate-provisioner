@@ -1,0 +1,32 @@
+services:
+  python-provisioner:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: python-provisioner
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - tenant_nginx_conf:/etc/nginx/conf.d/tenants
+      - certbot_certs:/etc/letsencrypt
+      - certbot_webroot:/var/www/certbot
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    networks:
+      - shared-platform-net
+
+volumes:
+  tenant_nginx_conf:
+    external: true
+  certbot_certs:
+    external: true
+  certbot_webroot:
+    external: true
+
+networks:
+  shared-platform-net:
+    external: true
